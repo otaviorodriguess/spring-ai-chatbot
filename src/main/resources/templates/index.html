@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ChatBot Spring AI</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background: #eee; }
+        #chat { width: 400px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        #log { height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; }
+        .msg { margin: 5px; padding: 8px; border-radius: 5px; }
+        .u { background: #007bff; color: white; align-self: flex-end; }
+        .b { background: #e9e9eb; align-self: flex-start; }
+    </style>
+</head>
+<body>
+<div id="chat">
+    <div id="log"></div>
+    <input type="text" id="in" style="width: 70%" placeholder="Diga oi...">
+    <button onclick="send()">Enviar</button>
+</div>
+<script>
+    async function send() {
+        const input = document.getElementById('in');
+        const log = document.getElementById('log');
+        const txt = input.value;
+        if(!txt) return;
+
+        log.innerHTML += `<div class="msg u">${txt}</div>`;
+        input.value = '';
+
+        try {
+            const res = await fetch(`/chat?message=${encodeURIComponent(txt)}&chatId=123`);
+            const data = await res.text();
+            log.innerHTML += `<div class="msg b">${data}</div>`;
+        } catch (e) {
+            log.innerHTML += `<div class="msg b" style="color:red">Erro no Back-end!</div>`;
+        }
+        log.scrollTop = log.scrollHeight;
+    }
+</script>
+</body>
+</html>
